@@ -8,7 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ExternalLinkIcon, LinkIcon, PlusIcon } from 'lucide-react';
+import { ExternalLinkIcon, InfoIcon, LinkIcon, PlusIcon } from 'lucide-react';
 import { api } from '@/lib/trpc/client';
 import { toast } from 'sonner';
 
@@ -25,6 +25,7 @@ interface LinksSectionProps {
   objectiveId: string;
   productionId: string;
   links: ObjectiveLink[];
+  status: string;
 }
 
 /* ─── Loading Skeleton ─────────────────────────────────────────────────────── */
@@ -58,7 +59,7 @@ export function LinksSectionSkeleton() {
 
 /* ─── Main Component ───────────────────────────────────────────────────────── */
 
-export function LinksSection({ objectiveId, productionId, links }: LinksSectionProps) {
+export function LinksSection({ objectiveId, productionId, links, status }: LinksSectionProps) {
   const [showForm, setShowForm] = useState(false);
 
   const [url, setUrl] = useState('');
@@ -121,6 +122,14 @@ export function LinksSection({ objectiveId, productionId, links }: LinksSectionP
       </CardHeader>
 
       <CardContent>
+        {/* Status info banner */}
+        {status !== 'done' && (
+          <div className="mb-3 flex items-start gap-2 rounded-lg bg-[var(--accent-blue)]/10 px-3 py-2 text-xs text-[var(--accent-blue)]">
+            <InfoIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <p>Full link details are available after the objective is marked as done.</p>
+          </div>
+        )}
+
         {/* Link list */}
         {links.length > 0 ? (
           <ul className="space-y-2" role="list">

@@ -60,7 +60,7 @@ export function ProductionForm({ productionId, onSuccess }: ProductionFormProps)
     setServerError(null);
     try {
       if (productionId) {
-        await updateMutation.mutateAsync({ id: productionId, ...data });
+        await updateMutation.mutateAsync({ productionId, ...data });
       } else {
         await createMutation.mutateAsync(data);
       }

@@ -17,6 +17,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 
 const schema = z.object({
   displayName: z
@@ -28,9 +29,24 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>;
 
+const ROLES = [
+  { value: 'director', label: 'Director' },
+  { value: 'assistant_director', label: 'Assistant Director' },
+  { value: 'director_of_photography', label: 'Director of Photography' },
+  { value: 'art_director', label: 'Art Director' },
+  { value: 'sound_designer', label: 'Sound Designer' },
+  { value: 'production_designer', label: 'Production Designer' },
+  { value: 'wardrobe', label: 'Wardrobe' },
+  { value: 'props', label: 'Props' },
+  { value: 'editor', label: 'Editor' },
+  { value: 'producer', label: 'Producer' },
+  { value: 'general_crew', label: 'General Crew' },
+] as const;
+
 function ProfileSetupPage() {
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
+  const [selectedRoles, setSelectedRoles] = useState<Set<string>>(new Set());
 
   const {
     register,
@@ -59,7 +75,7 @@ function ProfileSetupPage() {
         <CardHeader>
           <CardTitle>Complete your profile</CardTitle>
           <CardDescription>
-            Set your display name to get started with CineBoard.
+            Set your display name and select your roles to get started.
           </CardDescription>
         </CardHeader>
 
@@ -82,6 +98,50 @@ function ProfileSetupPage() {
               {errors.displayName && (
                 <p className="text-xs text-destructive">{errors.displayName.message}</p>
               )}
+            </div>
+
+            {/* Role Picker */}
+            <div className="space-y-3">
+              <Label>Your roles</Label>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Select the roles that describe what you do on set.
+              </p>
+              <div
+                role="group"
+                aria-label="Role selection"
+                className="grid grid-cols-2 gap-1"
+              >
+                {ROLES.map((role) => {
+                  const isChecked = selectedRoles.has(role.value);
+                  const checkboxId = `role-${role.value}`;
+                  return (
+                    <label
+                      key={role.value}
+                      htmlFor={checkboxId}
+                      className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 transition-colors hover:bg-[var(--bg-tertiary)]"
+                    >
+                      <Checkbox
+                        id={checkboxId}
+                        checked={isChecked}
+                        onCheckedChange={(checked) => {
+                          setSelectedRoles((prev) => {
+                            const next = new Set(prev);
+                            if (checked) {
+                              next.add(role.value);
+                            } else {
+                              next.delete(role.value);
+                            }
+                            return next;
+                          });
+                        }}
+                      />
+                      <span className="text-sm text-[var(--text-primary)]">
+                        {role.label}
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
             </div>
           </CardContent>
 

@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils';
 import {
   ArrowLeftIcon,
   CalendarDaysIcon,
+  InfoIcon,
   LinkIcon,
   MessageSquareIcon,
   ActivityIcon,
@@ -296,6 +297,12 @@ export function ObjectiveDetailPage({ productionId, objectiveId }: ObjectiveDeta
               </CardTitle>
             </CardHeader>
             <CardContent>
+              {status !== 'done' && (
+                <div className="mb-3 flex items-start gap-2 rounded-lg bg-[var(--accent-blue)]/10 px-3 py-2 text-xs text-[var(--accent-blue)]">
+                  <InfoIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <p>Full link details are available after the objective is marked as done.</p>
+                </div>
+              )}
               {links.length > 0 ? (
                 <ul className="space-y-2" role="list">
                   {links.map((link) => (

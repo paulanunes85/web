@@ -11,6 +11,7 @@ import {
   SendIcon,
   CornerDownRightIcon,
 } from 'lucide-react';
+import { MentionPicker } from '@/components/objectives/mention-picker';
 
 /* ─── Types ────────────────────────────────────────────────────────────────── */
 
@@ -128,6 +129,7 @@ export const CommentThread = ({
         onSubmit={(content) => handleSubmit(content)}
         isPending={createMutation.isPending && !createMutation.variables?.parentId}
         placeholder="Write a comment…"
+        productionId={productionId}
       />
 
       {/* Comment list */}
@@ -150,6 +152,7 @@ export const CommentThread = ({
               onReply={handleSubmit}
               isSubmitting={createMutation.isPending}
               depth={0}
+              productionId={productionId}
             />
           ))}
         </ul>
@@ -166,6 +169,7 @@ interface CommentInputProps {
   placeholder?: string;
   autoFocus?: boolean;
   onCancel?: () => void;
+  productionId?: string;
 }
 
 function CommentInput({
@@ -174,6 +178,7 @@ function CommentInput({
   placeholder = 'Write a comment…',
   autoFocus = false,
   onCancel,
+  productionId,
 }: CommentInputProps) {
   const [content, setContent] = useState('');
 
@@ -197,6 +202,10 @@ function CommentInput({
     }
   };
 
+  const handleMentionSelect = (displayName: string) => {
+    setContent((prev) => `${prev}@${displayName} `);
+  };
+
   return (
     <form onSubmit={handleSubmit} className="flex gap-2">
       <Textarea
@@ -210,6 +219,12 @@ function CommentInput({
         aria-label={placeholder}
         autoFocus={autoFocus}
       />
+      {productionId && (
+        <MentionPicker
+          productionId={productionId}
+          onSelect={handleMentionSelect}
+        />
+      )}
       <div className="flex flex-col gap-1">
         <Button
           type="submit"
@@ -244,9 +259,10 @@ interface CommentItemProps {
   onReply: (content: string, parentId: string) => void;
   isSubmitting: boolean;
   depth: number;
+  productionId: string;
 }
 
-function CommentItem({ comment, onReply, isSubmitting, depth }: CommentItemProps) {
+function CommentItem({ comment, onReply, isSubmitting, depth, productionId }: CommentItemProps) {
   const [showReplyInput, setShowReplyInput] = useState(false);
   const maxDepth = 3;
 
@@ -320,6 +336,7 @@ function CommentItem({ comment, onReply, isSubmitting, depth }: CommentItemProps
                 placeholder={`Reply to ${comment.user.displayName}…`}
                 autoFocus
                 onCancel={() => setShowReplyInput(false)}
+                productionId={productionId}
               />
             </div>
           )}
@@ -338,6 +355,7 @@ function CommentItem({ comment, onReply, isSubmitting, depth }: CommentItemProps
                   onReply={onReply}
                   isSubmitting={isSubmitting}
                   depth={depth + 1}
+                  productionId={productionId}
                 />
               ))}
             </ul>

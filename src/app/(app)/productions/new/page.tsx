@@ -52,6 +52,7 @@ const schema = z.object({
   title: z.string().min(1, 'Title is required').max(255).trim(),
   type: z.enum(['short_film', 'feature', 'series_episode', 'music_video', 'commercial']),
   logline: z.string().max(500).trim().optional(),
+  vision: z.string().max(2000).trim().optional(),
   startDate: z.string().optional(),
   endDate: z.string().optional(),
 });
@@ -100,6 +101,7 @@ export default function NewProductionPage() {
         title: data.title,
         type: data.type,
         logline: data.logline || undefined,
+        directorVision: data.vision ? { text: data.vision } : undefined,
         startDate: data.startDate || undefined,
         endDate: data.endDate || undefined,
       });
@@ -195,6 +197,17 @@ export default function NewProductionPage() {
                 placeholder="A brief summary of your production..."
                 rows={3}
                 {...register('logline')}
+              />
+            </div>
+
+            {/* Director's Vision */}
+            <div className="space-y-2">
+              <Label htmlFor="vision">Director&apos;s Vision</Label>
+              <Textarea
+                id="vision"
+                placeholder="Creative vision, tone, references, visual style..."
+                rows={4}
+                {...register('vision')}
               />
             </div>
 
