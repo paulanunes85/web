@@ -1,0 +1,5 @@
+
+
+> @cineboard/web@0.0.1 type-check /Users/paulasilva/cinema-app/apps/web
+> tsc --noEmit
+
