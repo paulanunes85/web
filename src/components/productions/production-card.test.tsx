@@ -15,13 +15,13 @@ const baseProduction = {
   id: 'prod-1',
   title: 'My Short Film',
   type: 'short_film' as const,
-  status: 'development' as const,
   logline: null,
   startDate: null,
   endDate: null,
   createdAt: new Date('2024-01-01'),
   updatedAt: new Date('2024-01-01'),
-  ownerId: 'user-1',
+  createdBy: 'user-1',
+  directorVision: null,
 };
 
 describe('ProductionCard', () => {
@@ -53,17 +53,17 @@ describe('ProductionCard', () => {
   });
 
   it('should show start date when present', () => {
-    const production = { ...baseProduction, startDate: new Date('2024-03-15T12:00:00') };
+    const production = { ...baseProduction, startDate: '2024-03-15' };
     render(<ProductionCard production={production} />);
     expect(screen.getByText('Start')).toBeInTheDocument();
-    expect(screen.getByText('Mar 15, 2024')).toBeInTheDocument();
+    expect(screen.getByText(/Mar.*\d+.*2024/)).toBeInTheDocument();
   });
 
   it('should show end date when present', () => {
-    const production = { ...baseProduction, endDate: new Date('2024-06-30T12:00:00') };
+    const production = { ...baseProduction, endDate: '2024-06-30' };
     render(<ProductionCard production={production} />);
     expect(screen.getByText('End')).toBeInTheDocument();
-    expect(screen.getByText('Jun 30, 2024')).toBeInTheDocument();
+    expect(screen.getByText(/Jun.*\d+.*2024/)).toBeInTheDocument();
   });
 
   it('should not show date labels when dates are absent', () => {

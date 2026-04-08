@@ -135,7 +135,7 @@ describe('RegisterForm', () => {
     const user = userEvent.setup();
     mutateAsyncMock.mockResolvedValue({ id: 'user-1' });
     const { signIn } = await import('next-auth/react');
-    vi.mocked(signIn).mockResolvedValue({ error: undefined, ok: true, status: 200, url: '' });
+    vi.mocked(signIn).mockResolvedValue({ error: undefined, ok: true, status: 200, url: '' } as never);
 
     render(<RegisterForm />);
 

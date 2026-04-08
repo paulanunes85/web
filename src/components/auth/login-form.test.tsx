@@ -66,7 +66,7 @@ describe('LoginForm', () => {
 
   it('should call signIn with credentials on valid form submission', async () => {
     const user = userEvent.setup();
-    vi.mocked(signIn).mockResolvedValue({ error: undefined, ok: true, status: 200, url: '' });
+    vi.mocked(signIn).mockResolvedValue({ error: undefined, ok: true, status: 200, url: '' } as never);
 
     render(<LoginForm />);
 
@@ -85,7 +85,7 @@ describe('LoginForm', () => {
 
   it('should navigate to /dashboard on successful sign-in', async () => {
     const user = userEvent.setup();
-    vi.mocked(signIn).mockResolvedValue({ error: undefined, ok: true, status: 200, url: '' });
+    vi.mocked(signIn).mockResolvedValue({ error: undefined, ok: true, status: 200, url: '' } as never);
 
     render(<LoginForm />);
 
@@ -106,7 +106,7 @@ describe('LoginForm', () => {
       ok: false,
       status: 401,
       url: '',
-    });
+    } as never);
 
     render(<LoginForm />);
 
