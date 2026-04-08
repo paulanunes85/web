@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  /* Colors */
+  /* CineBoard Design System Colors */
   --color-bg-primary: #ffffff;
   --color-bg-secondary: #f8f9fa;
   --color-bg-tertiary: #f1f3f5;
@@ -19,7 +19,6 @@
   --color-text-primary: #212529;
   --color-text-secondary: #6c757d;
   --color-text-muted: #adb5bd;
-  --color-border: #dee2e6;
 
   --color-done-overlay: rgba(117, 217, 160, 0.15);
 }
@@ -36,8 +35,8 @@
   --text-primary: var(--color-text-primary);
   --text-secondary: var(--color-text-secondary);
   --text-muted: var(--color-text-muted);
-  --border: oklch(0.922 0 0);
   --done-overlay: var(--color-done-overlay);
+  --border: oklch(0.922 0 0);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);

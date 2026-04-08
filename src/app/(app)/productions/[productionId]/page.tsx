@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { createServerCaller } from '@/lib/trpc/server';
 import { StatusPill } from '@/components/ui/status-pill';
 import { DepartmentList } from '@/components/departments/department-list';
+import { ProductionHeader } from '@/components/productions/production-header';
 
 interface ProductionPageProps {
   params: Promise<{ productionId: string }>;
@@ -34,9 +35,14 @@ export default async function ProductionDetailPage({ params }: ProductionPagePro
   return (
     <div className="p-6">
       <div className="mb-6">
-        <div className="mb-2 flex items-center gap-3">
-          <h1 className="text-2xl font-semibold text-[var(--text-primary)]">{production.title}</h1>
-          <StatusPill status={production.type} />
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <h1 className="text-2xl font-semibold text-[var(--text-primary)]">
+              {production.title}
+            </h1>
+            <StatusPill status={production.type} />
+          </div>
+          <ProductionHeader productionId={productionId} />
         </div>
         {production.logline && (
           <p className="text-sm text-[var(--text-secondary)]">{production.logline}</p>
