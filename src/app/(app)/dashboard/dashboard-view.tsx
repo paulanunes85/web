@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { AlertTriangleIcon, UsersIcon } from 'lucide-react';
+import { DashboardTabs } from './dashboard-tabs';
 import type { RouterOutputs } from '@cineboard/api';
 
 /* ─── Types ────────────────────────────────────────────────────────────────── */
@@ -193,24 +194,26 @@ function ProductionDashboard({ productionId }: { productionId: string }) {
         </div>
       )}
 
-      {/* Department grid */}
-      <div>
-        <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-[var(--text-muted)]">
-          Departments
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {departmentStats.map(({ department, stats }) => (
-            <DashboardDepartmentCard
-              key={department.id}
-              productionId={productionId}
-              departmentId={department.id}
-              departmentName={department.name}
-              departmentColor={department.color}
-              stats={stats}
-            />
-          ))}
+      {/* Tabbed content: Departments & My Tasks */}
+      <DashboardTabs productionId={productionId}>
+        <div>
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+            Departments
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {departmentStats.map(({ department, stats }) => (
+              <DashboardDepartmentCard
+                key={department.id}
+                productionId={productionId}
+                departmentId={department.id}
+                departmentName={department.name}
+                departmentColor={department.color}
+                stats={stats}
+              />
+            ))}
+          </div>
         </div>
-      </div>
+      </DashboardTabs>
     </div>
   );
 }

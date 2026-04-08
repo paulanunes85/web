@@ -5,6 +5,7 @@ import { StatusPill } from '@/components/ui/status-pill';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { DepartmentList } from '@/components/departments/department-list';
 import { ProductionHeader } from '@/components/productions/production-header';
+import { MilestonesSection } from '@/components/productions/milestones-section';
 
 interface ProductionPageProps {
   params: Promise<{ productionId: string }>;
@@ -39,6 +40,7 @@ export default async function ProductionDetailPage({ params }: ProductionPagePro
 
   return (
     <div className="p-6">
+      {/* Header */}
       <div className="mb-6">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -54,20 +56,31 @@ export default async function ProductionDetailPage({ params }: ProductionPagePro
         )}
       </div>
 
-      {visionText && (
-        <Card className="mb-6">
-          <CardHeader>
-            <CardTitle>Director&apos;s Vision</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="whitespace-pre-wrap text-sm leading-relaxed text-[var(--text-secondary)]">
-              {visionText}
-            </p>
-          </CardContent>
-        </Card>
-      )}
+      {/* Two-column layout */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {/* Left column: Departments */}
+        <div className="lg:col-span-2">
+          <DepartmentList productionId={productionId} />
+        </div>
 
-      <DepartmentList productionId={productionId} />
+        {/* Right column: Milestones + Director's Vision */}
+        <div className="space-y-6">
+          <MilestonesSection productionId={productionId} />
+
+          {visionText && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Director&apos;s Vision</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="whitespace-pre-wrap text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {visionText}
+                </p>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
